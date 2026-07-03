@@ -140,7 +140,7 @@
 
             // Update current frame in data manager
             DataManager.setCurrentFrame(data.index);
-
+            document.getElementById('videoFrameNo').innerHTML = DataManager.getFrameTime(frame.frame);
             // Update Table-1 highlight
             if (typeof Table1Controller !== 'undefined') {
                 Table1Controller.highlightFrame(data.index);
@@ -184,7 +184,12 @@
             // Select new current frame
             const currentFrame = DataManager.getCurrentFrame();
             if (currentFrame) {
-                const newIndex = DataManager.getAllFrames().indexOf(currentFrame);
+                if(DataManager.getConfig().filteredView) {
+                    var newIndex = DataManager.getFilteredFrames().indexOf(currentFrame);
+                    newIndex = DataManager.getFilteredFrames()[newIndex];
+                } else {
+                    const newIndex = DataManager.getAllFrames().indexOf(currentFrame);
+                }
                 EventBus.emit(EVENTS.FRAME_CHANGED, { index: newIndex });
             }
         });

@@ -32,20 +32,21 @@
         <!-- Left Column: Video + Map -->
         <section class="left-column">
             <div class="video-container">
+                <div id="videoFrameNo" style="background-color: none;position:absolute;z-index: 1000;color:rgb(121, 121, 121);";>Video frame:</div>
                 <video id="videoPlayer" controls>
                     <source id="videoSource" src="" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <div id="videoPlaceholder" class="placeholder">
                     <p>No video loaded</p>
-                    <p class="placeholder-hint">Click "Action" to load a video file</p>
+                    <p class="placeholder-hint">Click "Data" to load a video file</p>
                 </div>
             </div>
             <div class="map-container">
                 <div id="map"></div>
                 <div id="mapPlaceholder" class="placeholder">
                     <p>No analytics loaded</p>
-                    <p class="placeholder-hint">Click "Action" to load analytics data</p>
+                    <p class="placeholder-hint">Click "Data" to load analytics data</p>
                 </div>
             </div>
         </section>

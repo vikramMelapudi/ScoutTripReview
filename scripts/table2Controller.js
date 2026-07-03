@@ -62,7 +62,8 @@ const Table2Controller = (function() {
         currentFrameIndex = frameIndex;
 
         // Update frame info
-        frameInfo.textContent = `#${frame.frame} (${frame.lat.toFixed(6)}, ${frame.long.toFixed(6)}) (ocr:${frame.ocr})`;
+        // frameInfo.textContent = `#${frame.frame} (${frame.lat.toFixed(6)}, ${frame.long.toFixed(6)}) (ocr:${frame.ocr})`;
+        frameInfo.textContent = "Observations at " + DataManager.getFrameTime(frame.frame);
 
         // Build observations list
         const observations = [];

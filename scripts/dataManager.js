@@ -317,6 +317,21 @@ const DataManager = (function() {
         analyticsData.currentFrameIndex = 0;
     }
 
+    function getFrameTime(frameNo) {
+        var timeInS = frameNo/analyticsData.config.fps;
+        var h = Math.floor(timeInS/3600);
+        timeInS = timeInS - h*3600;
+        var m = Math.floor(timeInS/60);
+        var s = timeInS - m*60;
+
+        function getNo(x) {
+            var xx = ""+x;
+            if (xx.length==1) xx = "0"+xx;
+            return xx;
+        }
+        return getNo(h)+":"+getNo(m)+":"+getNo(s);
+    }
+
     // Public API
     return {
         parseCSV,
@@ -334,6 +349,7 @@ const DataManager = (function() {
         getFrameCount,
         clearData,
         updateTable2,
-        setClickedFrame
+        setClickedFrame,
+        getFrameTime
     };
 })();

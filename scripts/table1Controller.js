@@ -184,7 +184,8 @@ const Table1Controller = (function() {
         // Frame number and count
         const frameInfo = document.createElement('span');
         frameInfo.className = 'frame-number';
-        frameInfo.textContent = `Frame ${frame.frame}`;
+        // frameInfo.textContent = `Frame ${frame.frame}`;
+        frameInfo.textContent = DataManager.getFrameTime(frame.frame);
 
         // Add count badge if there are map objects
         var totalCount = frame.mapObjs.length;
@@ -199,6 +200,7 @@ const Table1Controller = (function() {
 
         frameContainer.appendChild(frameInfo);
 
+        /*
         // Delete button
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'btn-delete-inline';
@@ -206,6 +208,7 @@ const Table1Controller = (function() {
         deleteBtn.title = 'Delete this frame';
         deleteBtn.dataset.frameIndex = frameIndex;
         frameContainer.appendChild(deleteBtn);
+        */
 
         tdFrame.appendChild(frameContainer);
         row.appendChild(tdFrame);
